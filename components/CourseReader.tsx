@@ -107,7 +107,7 @@ const CourseReader: React.FC<CourseReaderProps> = ({ courseTitle, data, onClose,
   const speakText = () => {
      if (!currentSection) return;
      const utterance = new SpeechSynthesisUtterance(currentSection.content);
-     utterance.lang = 'fr-FR';
+     utterance.lang = 'en-US';
      window.speechSynthesis.cancel(); // Stop previous
      window.speechSynthesis.speak(utterance);
   };
@@ -130,22 +130,22 @@ const CourseReader: React.FC<CourseReaderProps> = ({ courseTitle, data, onClose,
 
      try {
        const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
-       const prompt = `Tu es un tuteur pédagogique pour le cours "${courseTitle}". 
-       Contexte actuel: Chapitre "${currentChapter.title}", Section "${currentSection.title}".
-       Contenu de la section: "${currentSection.content.substring(0, 500)}...".
+       const prompt = `You are a pedagogical tutor for the course "${courseTitle}". 
+       Current context: Chapter "${currentChapter.title}", Section "${currentSection.title}".
+       Section content: "${currentSection.content.substring(0, 500)}...".
        
-       Question de l'étudiant: "${userMsg}".
-       Réponds de manière concise, encourageante et pédagogique.`;
+       Student question: "${userMsg}".
+       Answer concisely, encouragingly, and pedagogically in English.`;
 
        const response = await ai.models.generateContent({
          model: 'gemini-2.5-flash',
          contents: prompt
        });
        
-       const aiMsg = response.text || "Désolé, je n'ai pas pu analyser la réponse.";
+       const aiMsg = response.text || "Sorry, I couldn't process your request.";
        setChatMessages(prev => [...prev, { role: 'model', text: aiMsg }]);
      } catch (e) {
-       setChatMessages(prev => [...prev, { role: 'model', text: "Erreur de connexion à l'IA." }]);
+       setChatMessages(prev => [...prev, { role: 'model', text: "Connection error to AI." }]);
      } finally {
        setIsChatLoading(false);
      }
@@ -153,7 +153,7 @@ const CourseReader: React.FC<CourseReaderProps> = ({ courseTitle, data, onClose,
 
   // -- RENDER --
 
-  if (!currentSection) return <div className="text-white p-10">Chargement du cours...</div>;
+  if (!currentSection) return <div className="text-white p-10">Loading course...</div>;
 
   return (
     <div className="fixed inset-0 z-50 flex flex-col bg-gray-900 text-gray-100 overflow-hidden font-sans">
@@ -196,7 +196,7 @@ const CourseReader: React.FC<CourseReaderProps> = ({ courseTitle, data, onClose,
          <div className={`${sidebarOpen ? 'w-72 translate-x-0' : 'w-0 -translate-x-full'} bg-gray-900 border-r border-gray-800 flex flex-col transition-all duration-300 absolute md:relative h-full z-10`}>
              <div className="p-4 border-b border-gray-800">
                  <div className="flex justify-between items-center mb-2">
-                    <span className="text-xs font-bold text-gray-500 uppercase tracking-wider">Progression</span>
+                    <span className="text-xs font-bold text-gray-500 uppercase tracking-wider">Progress</span>
                     <span className="text-xs text-indigo-400 font-bold">{progressPercent}%</span>
                  </div>
                  <div className="w-full bg-gray-800 rounded-full h-1.5">
@@ -238,23 +238,23 @@ const CourseReader: React.FC<CourseReaderProps> = ({ courseTitle, data, onClose,
                  {/* Section Header */}
                  <div className="mb-8 border-b border-gray-800 pb-6">
                      <div className="flex items-center gap-2 text-indigo-400 text-sm font-medium mb-2 uppercase tracking-wide">
-                        <span>Chapitre {currentChapterIdx + 1}</span>
+                        <span>Chapter {currentChapterIdx + 1}</span>
                         <ChevronRight className="w-3 h-3" />
                         <span>Section {currentSectionIdx + 1}</span>
                      </div>
                      <h1 className="text-3xl md:text-4xl font-bold text-white mb-4 leading-tight">{currentSection.title}</h1>
                      <div className="flex items-center gap-4">
                         <span className={`px-2 py-0.5 rounded text-xs font-bold uppercase ${
-                            currentSection.difficulty === 'facile' ? 'bg-green-900/50 text-green-400 border border-green-700' : 
-                            currentSection.difficulty === 'intermédiaire' ? 'bg-yellow-900/50 text-yellow-400 border border-yellow-700' : 
+                            currentSection.difficulty === 'easy' ? 'bg-green-900/50 text-green-400 border border-green-700' : 
+                            currentSection.difficulty === 'medium' ? 'bg-yellow-900/50 text-yellow-400 border border-yellow-700' : 
                             'bg-red-900/50 text-red-400 border border-red-700'
                         }`}>
                             {currentSection.difficulty}
                         </span>
                         <div className="flex gap-2 ml-auto">
-                            <button onClick={speakText} title="Lire le texte" className="p-2 rounded-full bg-gray-800 hover:bg-indigo-600 text-gray-400 hover:text-white transition-colors"><Volume2 className="w-4 h-4"/></button>
-                            <button onClick={() => toggleBookmark(currentSection.id)} title="Marquer" className={`p-2 rounded-full bg-gray-800 transition-colors ${bookmarks.includes(currentSection.id) ? 'text-yellow-400' : 'text-gray-400 hover:text-white'}`}><Bookmark className="w-4 h-4"/></button>
-                            <button onClick={() => setActiveNoteInput(activeNoteInput ? null : currentSection.id)} title="Ajouter une note" className="p-2 rounded-full bg-gray-800 hover:bg-green-600 text-gray-400 hover:text-white transition-colors"><Highlighter className="w-4 h-4"/></button>
+                            <button onClick={speakText} title="Read aloud" className="p-2 rounded-full bg-gray-800 hover:bg-indigo-600 text-gray-400 hover:text-white transition-colors"><Volume2 className="w-4 h-4"/></button>
+                            <button onClick={() => toggleBookmark(currentSection.id)} title="Bookmark" className={`p-2 rounded-full bg-gray-800 transition-colors ${bookmarks.includes(currentSection.id) ? 'text-yellow-400' : 'text-gray-400 hover:text-white'}`}><Bookmark className="w-4 h-4"/></button>
+                            <button onClick={() => setActiveNoteInput(activeNoteInput ? null : currentSection.id)} title="Add note" className="p-2 rounded-full bg-gray-800 hover:bg-green-600 text-gray-400 hover:text-white transition-colors"><Highlighter className="w-4 h-4"/></button>
                         </div>
                      </div>
                  </div>
@@ -262,17 +262,17 @@ const CourseReader: React.FC<CourseReaderProps> = ({ courseTitle, data, onClose,
                  {/* Note Input Area */}
                  {activeNoteInput === currentSection.id && (
                      <div className="mb-6 bg-yellow-900/20 border border-yellow-700/50 rounded-lg p-4 animate-fade-in">
-                         <h4 className="text-yellow-500 text-sm font-bold mb-2 flex items-center gap-2"><Highlighter className="w-3 h-3"/> Nouvelle Note</h4>
+                         <h4 className="text-yellow-500 text-sm font-bold mb-2 flex items-center gap-2"><Highlighter className="w-3 h-3"/> New Note</h4>
                          <textarea 
                             value={noteInputValue}
                             onChange={(e) => setNoteInputValue(e.target.value)}
                             className="w-full bg-black/30 border border-gray-700 rounded p-2 text-sm text-white focus:ring-1 focus:ring-yellow-500 outline-none resize-none"
                             rows={3}
-                            placeholder="Vos pensées sur cette section..."
+                            placeholder="Your thoughts on this section..."
                          ></textarea>
                          <div className="flex justify-end gap-2 mt-2">
-                             <Button size="sm" variant="ghost" onClick={() => setActiveNoteInput(null)}>Annuler</Button>
-                             <Button size="sm" onClick={saveNote} className="bg-yellow-600 hover:bg-yellow-500 text-white border-none">Sauvegarder</Button>
+                             <Button size="sm" variant="ghost" onClick={() => setActiveNoteInput(null)}>Cancel</Button>
+                             <Button size="sm" onClick={saveNote} className="bg-yellow-600 hover:bg-yellow-500 text-white border-none">Save</Button>
                          </div>
                      </div>
                  )}
@@ -289,10 +289,10 @@ const CourseReader: React.FC<CourseReaderProps> = ({ courseTitle, data, onClose,
                         disabled={currentChapterIdx === 0 && currentSectionIdx === 0}
                         className="flex items-center gap-2 text-gray-400 hover:text-white disabled:opacity-30 disabled:hover:text-gray-400 transition-colors"
                      >
-                         <ChevronLeft className="w-5 h-5" /> Précédent
+                         <ChevronLeft className="w-5 h-5" /> Previous
                      </button>
                      <Button onClick={handleNext} className="bg-indigo-600 hover:bg-indigo-500 text-white px-8 py-3 rounded-full shadow-[0_0_20px_rgba(79,70,229,0.4)] hover:shadow-[0_0_30px_rgba(79,70,229,0.6)] transition-all">
-                         {currentChapterIdx === chapters.length - 1 && currentSectionIdx === currentChapter.sections.length - 1 ? "Terminer le cours" : "Section Suivante"} <ArrowRight className="w-4 h-4 ml-2" />
+                         {currentChapterIdx === chapters.length - 1 && currentSectionIdx === currentChapter.sections.length - 1 ? "Finish Course" : "Next Section"} <ArrowRight className="w-4 h-4 ml-2" />
                      </Button>
                  </div>
 
@@ -302,14 +302,14 @@ const CourseReader: React.FC<CourseReaderProps> = ({ courseTitle, data, onClose,
          {/* C. TOOLS SIDEBAR (Right) */}
          <div className={`${toolsOpen ? 'w-80 translate-x-0' : 'w-0 translate-x-full'} bg-gray-900 border-l border-gray-800 transition-all duration-300 absolute right-0 h-full z-20 flex flex-col md:relative`}>
              <div className="p-4 bg-gray-900 border-b border-gray-800 font-bold text-gray-300 flex items-center gap-2">
-                <BrainCircuit className="w-5 h-5 text-purple-400" /> Outils d'apprentissage
+                <BrainCircuit className="w-5 h-5 text-purple-400" /> Learning Tools
              </div>
              
              <div className="flex-1 overflow-y-auto p-4 space-y-6">
                  
                  {/* Key Points */}
                  <div className="bg-gray-800/50 rounded-xl p-4 border border-gray-700">
-                     <h4 className="text-sm font-bold text-cyan-400 mb-3 flex items-center gap-2"><Lightbulb className="w-4 h-4"/> Points Clés</h4>
+                     <h4 className="text-sm font-bold text-cyan-400 mb-3 flex items-center gap-2"><Lightbulb className="w-4 h-4"/> Key Points</h4>
                      <div className="space-y-2">
                          {currentSection.keyPoints.map((point, i) => (
                              <label key={i} className="flex items-start gap-2 cursor-pointer group">
@@ -322,7 +322,7 @@ const CourseReader: React.FC<CourseReaderProps> = ({ courseTitle, data, onClose,
 
                  {/* Glossary */}
                  <div className="bg-gray-800/50 rounded-xl p-4 border border-gray-700">
-                     <h4 className="text-sm font-bold text-purple-400 mb-3 flex items-center gap-2"><BookOpen className="w-4 h-4"/> Glossaire</h4>
+                     <h4 className="text-sm font-bold text-purple-400 mb-3 flex items-center gap-2"><BookOpen className="w-4 h-4"/> Glossary</h4>
                      <div className="space-y-3">
                          {data.glossary.slice(0, 4).map((term, i) => (
                              <div key={i} className="text-sm">
@@ -330,14 +330,14 @@ const CourseReader: React.FC<CourseReaderProps> = ({ courseTitle, data, onClose,
                                  <span className="text-gray-500 text-xs leading-tight">{term.definition}</span>
                              </div>
                          ))}
-                         <button className="text-xs text-indigo-400 hover:text-indigo-300 underline w-full text-center">Voir tout</button>
+                         <button className="text-xs text-indigo-400 hover:text-indigo-300 underline w-full text-center">See all</button>
                      </div>
                  </div>
 
                  {/* My Notes Preview */}
                  {notes.filter(n => n.sectionId === currentSection.id).length > 0 && (
                      <div className="bg-yellow-900/10 rounded-xl p-4 border border-yellow-700/30">
-                         <h4 className="text-sm font-bold text-yellow-500 mb-3">Mes Notes</h4>
+                         <h4 className="text-sm font-bold text-yellow-500 mb-3">My Notes</h4>
                          <div className="space-y-2">
                              {notes.filter(n => n.sectionId === currentSection.id).map((note, i) => (
                                  <p key={i} className="text-xs text-yellow-100/70 italic border-l-2 border-yellow-600 pl-2">{note.text}</p>
@@ -354,7 +354,7 @@ const CourseReader: React.FC<CourseReaderProps> = ({ courseTitle, data, onClose,
                     onClick={() => setChatOpen(true)}
                     className="w-full bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white p-3 rounded-xl flex items-center justify-center gap-2 shadow-lg transition-transform hover:scale-[1.02] active:scale-95"
                  >
-                     <MessageCircle className="w-5 h-5" /> Chat avec l'IA
+                     <MessageCircle className="w-5 h-5" /> Chat with AI
                  </button>
              </div>
          </div>
@@ -363,12 +363,12 @@ const CourseReader: React.FC<CourseReaderProps> = ({ courseTitle, data, onClose,
          {chatOpen && (
              <div className="absolute bottom-4 right-4 md:right-80 md:mr-6 w-80 md:w-96 bg-gray-800 rounded-2xl shadow-2xl border border-gray-600 flex flex-col max-h-[500px] z-50 animate-slide-up">
                  <div className="p-3 bg-gradient-to-r from-indigo-600 to-purple-600 rounded-t-2xl flex justify-between items-center">
-                     <h3 className="text-white font-bold flex items-center gap-2"><Sparkles className="w-4 h-4"/> Tuteur IA</h3>
+                     <h3 className="text-white font-bold flex items-center gap-2"><Sparkles className="w-4 h-4"/> AI Tutor</h3>
                      <button onClick={() => setChatOpen(false)} className="text-white/80 hover:text-white"><X className="w-4 h-4"/></button>
                  </div>
                  <div className="flex-1 overflow-y-auto p-4 space-y-3 bg-gray-900/50 min-h-[300px]">
                      {chatMessages.length === 0 && (
-                         <p className="text-center text-gray-500 text-sm italic mt-10">Posez une question sur cette section...</p>
+                         <p className="text-center text-gray-500 text-sm italic mt-10">Ask a question about this section...</p>
                      )}
                      {chatMessages.map((msg, i) => (
                          <div key={i} className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
@@ -394,7 +394,7 @@ const CourseReader: React.FC<CourseReaderProps> = ({ courseTitle, data, onClose,
                             value={chatInput}
                             onChange={(e) => setChatInput(e.target.value)}
                             onKeyDown={(e) => e.key === 'Enter' && handleAIChat()}
-                            placeholder="Votre question..." 
+                            placeholder="Your question..." 
                             className="flex-1 bg-gray-900 border border-gray-600 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-indigo-500"
                          />
                          <button onClick={handleAIChat} disabled={!chatInput.trim()} className="p-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg disabled:opacity-50">

@@ -18,7 +18,7 @@ const ProgressBar: React.FC<ProgressBarProps> = ({
     <div className="w-full">
       {showLabel && (
         <div className="flex justify-between items-center mb-1">
-          <span className="text-xs font-semibold text-gray-500 uppercase">Progression</span>
+          <span className="text-xs font-semibold text-gray-500 uppercase">Progress</span>
           <span className="text-xs font-bold text-gray-700">{Math.round(clampedProgress)}%</span>
         </div>
       )}

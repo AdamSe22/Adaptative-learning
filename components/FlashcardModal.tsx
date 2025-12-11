@@ -61,12 +61,12 @@ const FlashcardModal: React.FC<FlashcardModalProps> = ({ title, flashcards, onCl
                 <div className="w-20 h-20 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4 text-purple-600">
                     <Award className="w-10 h-10" />
                 </div>
-                <h2 className="text-2xl font-bold text-gray-900 mb-2">Session Terminée !</h2>
-                <p className="text-gray-500 mb-6">Vous avez révisé toutes les cartes de ce paquet.</p>
+                <h2 className="text-2xl font-bold text-gray-900 mb-2">Session Complete!</h2>
+                <p className="text-gray-500 mb-6">You have reviewed all cards in this deck.</p>
                 <div className="inline-flex items-center gap-2 px-4 py-2 bg-yellow-100 text-yellow-700 rounded-full font-bold text-lg mb-8">
                     <Trophy className="w-5 h-5" /> +20 XP
                 </div>
-                <Button onClick={onClose} className="w-full">Retour au Dashboard</Button>
+                <Button onClick={onClose} className="w-full">Back to Dashboard</Button>
             </div>
         </div>
       );
@@ -79,7 +79,7 @@ const FlashcardModal: React.FC<FlashcardModalProps> = ({ title, flashcards, onCl
         <div className="flex justify-between items-center text-white mb-6">
             <div>
                 <h2 className="text-xl font-bold">{title}</h2>
-                <p className="text-white/70 text-sm">Flashcards • {queue.length} restante(s)</p>
+                <p className="text-white/70 text-sm">Flashcards • {queue.length} remaining</p>
             </div>
             <button onClick={onClose} className="p-2 hover:bg-white/10 rounded-full transition-colors">
                 <X className="w-6 h-6" />
@@ -97,13 +97,13 @@ const FlashcardModal: React.FC<FlashcardModalProps> = ({ title, flashcards, onCl
                     <span className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-4">Question</span>
                     <p className="text-2xl md:text-3xl font-medium text-gray-800">{currentCard.front}</p>
                     <div className="absolute bottom-6 text-gray-400 text-sm flex items-center gap-2 animate-bounce">
-                        <RotateCw className="w-4 h-4" /> Cliquer pour retourner
+                        <RotateCw className="w-4 h-4" /> Click to flip
                     </div>
                 </div>
 
                 {/* Back */}
                 <div className="absolute w-full h-full bg-indigo-600 rounded-3xl shadow-2xl p-8 flex flex-col items-center justify-center text-center backface-hidden rotate-y-180 border-b-4 border-indigo-800">
-                    <span className="text-xs font-bold text-indigo-200 uppercase tracking-widest mb-4">Réponse</span>
+                    <span className="text-xs font-bold text-indigo-200 uppercase tracking-widest mb-4">Answer</span>
                     <p className="text-xl md:text-2xl font-medium text-white">{currentCard.back}</p>
                 </div>
             </div>
@@ -115,13 +115,13 @@ const FlashcardModal: React.FC<FlashcardModalProps> = ({ title, flashcards, onCl
                 onClick={() => handleResponse(false)}
                 className="bg-white text-red-500 hover:bg-red-50 font-bold py-4 rounded-xl shadow-lg border-b-4 border-red-100 active:border-b-0 active:translate-y-1 transition-all flex items-center justify-center gap-2"
             >
-                <XIcon className="w-5 h-5" /> À revoir
+                <XIcon className="w-5 h-5" /> Again
             </button>
             <button 
                 onClick={() => handleResponse(true)}
                 className="bg-indigo-600 text-white hover:bg-indigo-700 font-bold py-4 rounded-xl shadow-lg border-b-4 border-indigo-800 active:border-b-0 active:translate-y-1 transition-all flex items-center justify-center gap-2"
             >
-                <Check className="w-5 h-5" /> Je sais
+                <Check className="w-5 h-5" /> I know
             </button>
         </div>
       </div>

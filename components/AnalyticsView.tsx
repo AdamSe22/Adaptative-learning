@@ -11,12 +11,12 @@ interface AnalyticsViewProps {
 
 // Données mockées pour simuler une base de données d'étudiants
 const MOCK_STUDENT_DATA = [
-  { name: "Alexandre", math_score: 45, history_score: 80, physics_score: 60, weak_concepts: ["Matrices", "Vecteurs"] },
+  { name: "Alex", math_score: 45, history_score: 80, physics_score: 60, weak_concepts: ["Matrices", "Vectors"] },
   { name: "Sophie", math_score: 90, history_score: 85, physics_score: 95, weak_concepts: [] },
-  { name: "Thomas", math_score: 30, history_score: 40, physics_score: 55, weak_concepts: ["Intégrales", "Guerre Froide", "Mécanique"] },
-  { name: "Julie", math_score: 65, history_score: 70, physics_score: 40, weak_concepts: ["Relativité", "Matrices"] },
-  { name: "Karim", math_score: 50, history_score: 60, physics_score: 50, weak_concepts: ["Vecteurs", "Dates clés"] },
-  { name: "Lea", math_score: 85, history_score: 90, physics_score: 75, weak_concepts: ["Quantique"] },
+  { name: "Thomas", math_score: 30, history_score: 40, physics_score: 55, weak_concepts: ["Integrals", "Cold War", "Mechanics"] },
+  { name: "Julie", math_score: 65, history_score: 70, physics_score: 40, weak_concepts: ["Relativity", "Matrices"] },
+  { name: "Karim", math_score: 50, history_score: 60, physics_score: 50, weak_concepts: ["Vectors", "Key Dates"] },
+  { name: "Lea", math_score: 85, history_score: 90, physics_score: 75, weak_concepts: ["Quantum"] },
 ];
 
 const AnalyticsView: React.FC<AnalyticsViewProps> = ({ courses }) => {
@@ -28,8 +28,8 @@ const AnalyticsView: React.FC<AnalyticsViewProps> = ({ courses }) => {
     // Simuler des taux de réussite variables basés sur le titre (pour que ce soit cohérent)
     let successRate = 0;
     if (course.title.includes("Math")) successRate = 58;
-    else if (course.title.includes("Physique")) successRate = 65;
-    else if (course.title.includes("Histoire")) successRate = 82;
+    else if (course.title.includes("Physics")) successRate = 65;
+    else if (course.title.includes("History")) successRate = 82;
     else successRate = Math.floor(Math.random() * 40) + 50;
 
     return {
@@ -51,24 +51,25 @@ const AnalyticsView: React.FC<AnalyticsViewProps> = ({ courses }) => {
     try {
       const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
       
-      const prompt = `Agis comme un expert pédagogique. Voici les données récentes des étudiants : 
+      const prompt = `Act as a pedagogical expert. Here is recent student data: 
       ${JSON.stringify(MOCK_STUDENT_DATA)}.
       
-      Analyse ces résultats et suggère 3 groupes de travail pour une session de révision ciblée.
-      Les groupes doivent rassembler des élèves ayant des difficultés similaires.
+      Analyze these results and suggest 3 study groups for targeted review sessions.
+      Groups must bring together students with similar difficulties.
       
-      Format JSON attendu :
+      Expected JSON format:
       {
         "groups": [
           {
-            "name": "Nom créatif du groupe",
-            "focus": "Concepts à réviser (ex: Algèbre linéaire)",
-            "students": ["Nom 1", "Nom 2"],
-            "reason": "Pourquoi ces étudiants sont ensemble (max 10 mots)",
-            "color": "bg-red-100 text-red-700" (choisir entre red/amber/blue/green selon le niveau d'urgence)
+            "name": "Creative Group Name",
+            "focus": "Concepts to review (ex: Linear Algebra)",
+            "students": ["Name 1", "Name 2"],
+            "reason": "Why these students are together (max 10 words)",
+            "color": "bg-red-100 text-red-700" (choose between red/amber/blue/green based on urgency)
           }
         ]
-      }`;
+      }
+      Respond in English.`;
 
       const response = await ai.models.generateContent({
         model: 'gemini-2.5-flash',
@@ -84,7 +85,7 @@ const AnalyticsView: React.FC<AnalyticsViewProps> = ({ courses }) => {
         }
       }
     } catch (error) {
-      console.error("Erreur génération groupes", error);
+      console.error("Error generating groups", error);
     } finally {
       setIsGenerating(false);
     }
@@ -97,9 +98,9 @@ const AnalyticsView: React.FC<AnalyticsViewProps> = ({ courses }) => {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         <div className="bg-white p-6 rounded-xl border border-gray-200 shadow-sm flex items-center justify-between">
            <div>
-             <p className="text-gray-500 text-sm font-medium">Taux de réussite global</p>
+             <p className="text-gray-500 text-sm font-medium">Global Success Rate</p>
              <h3 className="text-3xl font-bold text-gray-900 mt-1">68%</h3>
-             <p className="text-green-600 text-xs flex items-center mt-2"><TrendingUp className="w-3 h-3 mr-1"/> +4% ce mois</p>
+             <p className="text-green-600 text-xs flex items-center mt-2"><TrendingUp className="w-3 h-3 mr-1"/> +4% this month</p>
            </div>
            <div className="bg-blue-50 p-3 rounded-full">
              <TrendingUp className="w-6 h-6 text-blue-600" />
@@ -107,9 +108,9 @@ const AnalyticsView: React.FC<AnalyticsViewProps> = ({ courses }) => {
         </div>
         <div className="bg-white p-6 rounded-xl border border-gray-200 shadow-sm flex items-center justify-between">
            <div>
-             <p className="text-gray-500 text-sm font-medium">Étudiants à risque</p>
+             <p className="text-gray-500 text-sm font-medium">Students at Risk</p>
              <h3 className="text-3xl font-bold text-gray-900 mt-1">5</h3>
-             <p className="text-red-500 text-xs mt-2">Nécessitent une intervention</p>
+             <p className="text-red-500 text-xs mt-2">Need intervention</p>
            </div>
            <div className="bg-red-50 p-3 rounded-full">
              <AlertTriangle className="w-6 h-6 text-red-600" />
@@ -117,9 +118,9 @@ const AnalyticsView: React.FC<AnalyticsViewProps> = ({ courses }) => {
         </div>
         <div className="bg-white p-6 rounded-xl border border-gray-200 shadow-sm flex items-center justify-between">
            <div>
-             <p className="text-gray-500 text-sm font-medium">Concept le plus difficile</p>
+             <p className="text-gray-500 text-sm font-medium">Hardest Concept</p>
              <h3 className="text-xl font-bold text-gray-900 mt-1">Matrices</h3>
-             <p className="text-gray-400 text-xs mt-2">Taux d'erreur: 65%</p>
+             <p className="text-gray-400 text-xs mt-2">Error rate: 65%</p>
            </div>
            <div className="bg-amber-50 p-3 rounded-full">
              <BrainCircuit className="w-6 h-6 text-amber-600" />
@@ -130,7 +131,7 @@ const AnalyticsView: React.FC<AnalyticsViewProps> = ({ courses }) => {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
         {/* Chart Section */}
         <div className="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
-          <h3 className="text-lg font-bold text-gray-900 mb-6">Réussite par Cours</h3>
+          <h3 className="text-lg font-bold text-gray-900 mb-6">Success by Course</h3>
           <div className="h-64 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={chartData} margin={{ top: 10, right: 30, left: 0, bottom: 0 }}>
@@ -167,9 +168,9 @@ const AnalyticsView: React.FC<AnalyticsViewProps> = ({ courses }) => {
              <div>
                <h3 className="text-lg font-bold text-gray-900 flex items-center gap-2">
                  <Sparkles className="w-5 h-5 text-purple-600" />
-                 Groupes Suggérés par IA
+                 AI Suggested Groups
                </h3>
-               <p className="text-sm text-gray-500 mt-1">Analyse des erreurs pour créer des groupes de révision.</p>
+               <p className="text-sm text-gray-500 mt-1">Analyzing errors to create review groups.</p>
              </div>
              <Button 
                 onClick={handleGenerateGroups} 
@@ -177,7 +178,7 @@ const AnalyticsView: React.FC<AnalyticsViewProps> = ({ courses }) => {
                 size="sm"
                 className="bg-purple-600 hover:bg-purple-700"
               >
-                {studentGroups.length > 0 ? 'Rafraîchir' : 'Générer les Groupes'}
+                {studentGroups.length > 0 ? 'Refresh' : 'Generate Groups'}
              </Button>
           </div>
 
@@ -185,7 +186,7 @@ const AnalyticsView: React.FC<AnalyticsViewProps> = ({ courses }) => {
             {studentGroups.length === 0 ? (
               <div className="h-full flex flex-col items-center justify-center text-center p-8 bg-gray-50 rounded-lg border border-dashed border-gray-300">
                 <Users className="w-10 h-10 text-gray-300 mb-3" />
-                <p className="text-gray-500 text-sm">Cliquez sur générer pour analyser les résultats des étudiants et former des groupes.</p>
+                <p className="text-gray-500 text-sm">Click generate to analyze student results and form groups.</p>
               </div>
             ) : (
               studentGroups.map((group, idx) => (
@@ -194,9 +195,9 @@ const AnalyticsView: React.FC<AnalyticsViewProps> = ({ courses }) => {
                     <span className={`px-2 py-1 rounded text-xs font-bold ${group.color.includes('red') ? 'bg-red-100 text-red-700' : group.color.includes('amber') ? 'bg-amber-100 text-amber-700' : 'bg-blue-100 text-blue-700'}`}>
                       {group.name}
                     </span>
-                    <span className="text-xs text-gray-400">{group.students.length} étudiants</span>
+                    <span className="text-xs text-gray-400">{group.students.length} students</span>
                   </div>
-                  <p className="text-sm font-semibold text-gray-800 mb-1">Focus : {group.focus}</p>
+                  <p className="text-sm font-semibold text-gray-800 mb-1">Focus: {group.focus}</p>
                   <p className="text-xs text-gray-500 mb-3 italic">"{group.reason}"</p>
                   <div className="flex flex-wrap gap-2">
                     {group.students.map((student, i) => (

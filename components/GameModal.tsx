@@ -139,16 +139,16 @@ const GameModal: React.FC<GameModalProps> = ({ gameType, title, data, onClose, o
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-gray-900/90 backdrop-blur-md">
            <div className="bg-gray-800 rounded-3xl p-8 text-center max-w-md w-full border-2 border-indigo-500 shadow-[0_0_50px_rgba(79,70,229,0.3)] animate-scale-in">
                <Trophy className="w-20 h-20 text-yellow-400 mx-auto mb-6 drop-shadow-lg" />
-               <h2 className="text-3xl font-bold text-white mb-2">Jeu Terminé !</h2>
-               <p className="text-gray-400 mb-8">Score Final</p>
+               <h2 className="text-3xl font-bold text-white mb-2">Game Over!</h2>
+               <p className="text-gray-400 mb-8">Final Score</p>
                <div className="text-6xl font-black text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 to-orange-500 mb-8">
                    {score}
                </div>
                <div className="flex items-center justify-center gap-2 text-indigo-300 font-bold mb-8">
-                   <Zap className="w-5 h-5 fill-indigo-300" /> +30 XP Gagnés
+                   <Zap className="w-5 h-5 fill-indigo-300" /> +30 XP Earned
                </div>
                <Button onClick={onClose} className="w-full bg-indigo-600 hover:bg-indigo-500 border-none text-lg py-4">
-                   Continuer
+                   Continue
                </Button>
            </div>
         </div>
@@ -168,7 +168,7 @@ const GameModal: React.FC<GameModalProps> = ({ gameType, title, data, onClose, o
                <div>
                    <h2 className="font-bold text-lg leading-none">{title}</h2>
                    <p className="text-xs text-gray-400 mt-1">
-                       {gameType === 'match' ? 'Associez les concepts' : gameType === 'trueFalse' ? 'Vrai ou Faux Rapide' : 'Complétez la phrase'}
+                       {gameType === 'match' ? 'Match concepts' : gameType === 'trueFalse' ? 'Rapid True/False' : 'Fill the blank'}
                    </p>
                </div>
            </div>
@@ -269,13 +269,13 @@ const GameModal: React.FC<GameModalProps> = ({ gameType, title, data, onClose, o
                            onClick={() => handleTFAnswer(true)}
                            className="py-8 rounded-2xl bg-green-600 hover:bg-green-500 text-white text-2xl font-black uppercase tracking-widest shadow-lg hover:shadow-green-500/50 transition-all hover:-translate-y-1 active:translate-y-0"
                        >
-                           VRAI
+                           TRUE
                        </button>
                        <button 
                            onClick={() => handleTFAnswer(false)}
                            className="py-8 rounded-2xl bg-red-600 hover:bg-red-500 text-white text-2xl font-black uppercase tracking-widest shadow-lg hover:shadow-red-500/50 transition-all hover:-translate-y-1 active:translate-y-0"
                        >
-                           FAUX
+                           FALSE
                        </button>
                    </div>
                    

@@ -50,7 +50,7 @@ const GamificationHub: React.FC<GamificationHubProps> = ({ user }) => {
              <h2 className="text-3xl font-bold mb-1">{user.name}</h2>
              <p className="text-indigo-200 font-medium mb-4 flex items-center justify-center md:justify-start gap-2">
                {user.levelTitle} 
-               <span className="bg-white/20 px-2 py-0.5 rounded text-xs">{user.xp} XP Totaux</span>
+               <span className="bg-white/20 px-2 py-0.5 rounded text-xs">{user.xp} Total XP</span>
              </p>
              
              {/* XP Bar */}
@@ -62,14 +62,14 @@ const GamificationHub: React.FC<GamificationHubProps> = ({ user }) => {
              </div>
              <div className="flex justify-between text-xs text-indigo-200">
                <span>{user.xp} XP</span>
-               <span>{user.level < 5 ? `${nextLevel.minXp} XP (Niveau Suivant)` : 'Niveau Max !'}</span>
+               <span>{user.level < 5 ? `${nextLevel.minXp} XP (Next Level)` : 'Max Level!'}</span>
              </div>
            </div>
 
            <div className="bg-white/10 rounded-xl p-4 flex flex-col items-center min-w-[100px] backdrop-blur-md border border-white/10">
               <Flame className="w-8 h-8 text-orange-400 mb-1 animate-pulse" fill="currentColor" />
               <span className="text-2xl font-bold">{user.streak}</span>
-              <span className="text-xs text-orange-200">Jours Streak</span>
+              <span className="text-xs text-orange-200">Days Streak</span>
            </div>
         </div>
       </div>
@@ -79,7 +79,7 @@ const GamificationHub: React.FC<GamificationHubProps> = ({ user }) => {
         <div className="lg:col-span-2 space-y-6">
           <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
              <h3 className="text-xl font-bold text-gray-900 mb-6 flex items-center gap-2">
-               <Star className="w-5 h-5 text-yellow-500" fill="currentColor" /> Mes Badges
+               <Star className="w-5 h-5 text-yellow-500" fill="currentColor" /> My Badges
              </h3>
              
              <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
@@ -112,7 +112,7 @@ const GamificationHub: React.FC<GamificationHubProps> = ({ user }) => {
 
           {/* Weekly Progress Graph */}
           <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
-             <h3 className="text-lg font-bold text-gray-900 mb-4">Progression Hebdomadaire</h3>
+             <h3 className="text-lg font-bold text-gray-900 mb-4">Weekly Progress</h3>
              <div className="h-64">
                <ResponsiveContainer width="100%" height="100%">
                  <BarChart data={WEEKLY_PROGRESS_DATA}>
@@ -137,7 +137,7 @@ const GamificationHub: React.FC<GamificationHubProps> = ({ user }) => {
           <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden sticky top-24">
             <div className="p-6 bg-gray-50 border-b border-gray-100">
               <h3 className="text-lg font-bold text-gray-900 flex items-center gap-2">
-                <Crown className="w-5 h-5 text-amber-500" /> Classement
+                <Crown className="w-5 h-5 text-amber-500" /> Leaderboard
               </h3>
             </div>
             
@@ -156,7 +156,7 @@ const GamificationHub: React.FC<GamificationHubProps> = ({ user }) => {
                     <img src={student.avatar} alt={student.name} className="w-10 h-10 rounded-full border border-gray-200" />
                     <div className="flex-1 min-w-0">
                       <p className={`text-sm font-medium truncate ${isCurrentUser ? 'text-indigo-900' : 'text-gray-900'}`}>
-                        {student.name} {isCurrentUser && '(Moi)'}
+                        {student.name} {isCurrentUser && '(Me)'}
                       </p>
                       <p className="text-xs text-gray-500">{student.xp} XP</p>
                     </div>
@@ -166,7 +166,7 @@ const GamificationHub: React.FC<GamificationHubProps> = ({ user }) => {
               })}
             </div>
             <div className="p-4 text-center border-t border-gray-100">
-               <p className="text-xs text-gray-400">Classe moyenne: 850 XP</p>
+               <p className="text-xs text-gray-400">Class average: 850 XP</p>
             </div>
           </div>
         </div>

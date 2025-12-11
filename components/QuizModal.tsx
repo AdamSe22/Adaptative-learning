@@ -66,7 +66,7 @@ const QuizModal: React.FC<QuizModalProps> = ({ title, questions, onClose, onComp
     setIncorrectQuestions(prev => [...prev, {
       question: currentQuestion.question,
       correctAnswer: currentQuestion.correctAnswer,
-      userAnswer: "Temps écoulé"
+      userAnswer: "Time's up"
     }]);
   };
 
@@ -134,12 +134,13 @@ const QuizModal: React.FC<QuizModalProps> = ({ title, questions, onClose, onComp
     setIsAnalyzing(true);
     try {
       const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
-      const prompt = `Un étudiant a raté les questions suivantes dans un quiz sur "${title}" : 
+      const prompt = `A student missed the following questions in a quiz about "${title}": 
       ${JSON.stringify(incorrectQuestions)}. 
       
-      Identifie les concepts clés non maîtrisés. 
-      Génère 3 recommandations d'apprentissage concrètes, motivantes et brèves (max 15 mots chacune).
-      Format JSON attendu : { "recommendations": ["conseil 1", "conseil 2", "conseil 3"] }`;
+      Identify key concepts not mastered. 
+      Generate 3 concrete, motivating, and brief learning recommendations (max 15 words each).
+      Expected JSON format: { "recommendations": ["tip 1", "tip 2", "tip 3"] }
+      Reply in English.`;
 
       const response = await ai.models.generateContent({
         model: 'gemini-2.5-flash',
@@ -156,7 +157,7 @@ const QuizModal: React.FC<QuizModalProps> = ({ title, questions, onClose, onComp
       }
     } catch (e) {
       console.error("AI Analysis failed", e);
-      setAiRecommendations(["Revoyez le chapitre complet.", "Concentrez-vous sur les définitions clés.", "Refaites les exercices pratiques."]);
+      setAiRecommendations(["Review the full chapter.", "Focus on key definitions.", "Redo the practical exercises."]);
     } finally {
       setIsAnalyzing(false);
     }
@@ -177,12 +178,12 @@ const QuizModal: React.FC<QuizModalProps> = ({ title, questions, onClose, onComp
           </div>
 
           <h2 className="text-3xl font-bold text-white mb-2">
-            {isSuccess ? 'Félicitations !' : 'Continuez vos efforts !'}
+            {isSuccess ? 'Congratulations!' : 'Keep trying!'}
           </h2>
           <p className="text-gray-300 mb-6">
             {isSuccess 
-              ? `Vous maîtrisez les concepts de ${title}.` 
-              : `Vous y êtes presque pour ${title}. Voici de quoi vous aider.`}
+              ? `You mastered the concepts of ${title}.` 
+              : `You're almost there for ${title}. Here is some help.`}
           </p>
           
           <div className="flex justify-center items-end gap-2 mb-8 bg-gray-800/50 p-4 rounded-xl border border-gray-700">
@@ -193,7 +194,7 @@ const QuizModal: React.FC<QuizModalProps> = ({ title, questions, onClose, onComp
              <div className="h-10 w-px bg-gray-700 mx-4"></div>
              <div>
                 <span className={`text-4xl font-bold ${isSuccess ? 'text-green-400' : 'text-amber-400'}`}>{percentage}%</span>
-                <span className="text-gray-500 text-sm"> réussite</span>
+                <span className="text-gray-500 text-sm"> success</span>
              </div>
           </div>
 
@@ -201,12 +202,12 @@ const QuizModal: React.FC<QuizModalProps> = ({ title, questions, onClose, onComp
           {!isSuccess && (
             <div className="bg-gray-800 rounded-xl p-5 mb-8 text-left border border-gray-700 shadow-inner">
               <h4 className="font-semibold text-indigo-300 mb-3 flex items-center gap-2">
-                <BrainCircuit className="w-5 h-5" /> Analyse de l'IA
+                <BrainCircuit className="w-5 h-5" /> AI Analysis
               </h4>
               {isAnalyzing ? (
                 <div className="flex items-center gap-2 text-indigo-300 text-sm">
                   <div className="animate-spin h-4 w-4 border-2 border-indigo-400 border-t-transparent rounded-full"></div>
-                  Analyse de vos erreurs en cours...
+                  Analyzing your mistakes...
                 </div>
               ) : (
                 <ul className="space-y-2">
@@ -216,7 +217,7 @@ const QuizModal: React.FC<QuizModalProps> = ({ title, questions, onClose, onComp
                       <span>{rec}</span>
                     </li>
                   )) : (
-                    <li className="text-sm text-gray-400">Aucune erreur majeure détectée ou analyse impossible.</li>
+                    <li className="text-sm text-gray-400">No major errors detected or analysis unavailable.</li>
                   )}
                 </ul>
               )}
@@ -225,7 +226,7 @@ const QuizModal: React.FC<QuizModalProps> = ({ title, questions, onClose, onComp
           
           <div className="flex gap-3">
              <Button onClick={onClose} variant="secondary" className="flex-1 bg-gray-700 text-white border-gray-600 hover:bg-gray-600 hover:text-white">
-               Fermer
+               Close
              </Button>
              {!isSuccess && (
                <Button onClick={() => {
@@ -239,7 +240,7 @@ const QuizModal: React.FC<QuizModalProps> = ({ title, questions, onClose, onComp
                  setIncorrectQuestions([]);
                  setAiRecommendations([]);
                }} className="flex-1 bg-indigo-600 hover:bg-indigo-500 text-white border-none shadow-lg shadow-indigo-900/20">
-                 Réessayer
+                 Retry
                </Button>
              )}
           </div>
@@ -283,7 +284,7 @@ const QuizModal: React.FC<QuizModalProps> = ({ title, questions, onClose, onComp
                 currentQuestion.difficulty === 'easy' ? 'text-green-400' : 
                 currentQuestion.difficulty === 'medium' ? 'text-yellow-400' : 'text-red-400'
              }`}>
-                {currentQuestion.difficulty === 'easy' ? 'Facile' : currentQuestion.difficulty === 'medium' ? 'Moyenne' : 'Difficile'}
+                {currentQuestion.difficulty === 'easy' ? 'Easy' : currentQuestion.difficulty === 'medium' ? 'Medium' : 'Hard'}
              </span>
              {currentQuestion.concept && (
                  <span className="text-xs text-gray-500 font-mono border border-gray-800 px-2 py-1 rounded-full">
@@ -332,7 +333,7 @@ const QuizModal: React.FC<QuizModalProps> = ({ title, questions, onClose, onComp
              <div className="mt-6 p-4 bg-gray-800 rounded-lg border border-gray-700 animate-fade-in">
                 <div className="flex gap-2 items-start text-indigo-300 mb-1">
                    <Info className="w-5 h-5 flex-shrink-0 mt-0.5" />
-                   <span className="font-bold text-sm uppercase tracking-wide">Explication</span>
+                   <span className="font-bold text-sm uppercase tracking-wide">Explanation</span>
                 </div>
                 <p className="text-gray-300 text-sm ml-7 leading-relaxed">
                    {currentQuestion.explanation}
@@ -344,7 +345,7 @@ const QuizModal: React.FC<QuizModalProps> = ({ title, questions, onClose, onComp
         {/* Footer */}
         <div className="p-6 border-t border-gray-800 bg-gray-900 flex justify-between items-center">
            <div className="text-sm text-gray-400 italic">
-              {isAnswered ? (selectedOption === currentQuestion.correctAnswer ? <span className="text-green-400 font-bold">Bonne réponse !</span> : <span className="text-red-400 font-bold">Oups, raté !</span>) : "Sélectionnez une réponse"}
+              {isAnswered ? (selectedOption === currentQuestion.correctAnswer ? <span className="text-green-400 font-bold">Correct!</span> : <span className="text-red-400 font-bold">Oops, wrong!</span>) : "Select an answer"}
            </div>
            
            {isAnswered && (
@@ -352,7 +353,7 @@ const QuizModal: React.FC<QuizModalProps> = ({ title, questions, onClose, onComp
               onClick={handleNext} 
               className="flex items-center gap-2 px-8 animate-bounce-short bg-indigo-600 hover:bg-indigo-500 text-white border-none shadow-lg shadow-indigo-500/30"
             >
-              {currentIndex === questions.length - 1 ? 'Voir Résultat' : 'Suivant'}
+              {currentIndex === questions.length - 1 ? 'See Results' : 'Next'}
               <ArrowRight className="w-4 h-4" />
             </Button>
            )}
